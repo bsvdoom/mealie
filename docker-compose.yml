@@ -1,0 +1,14 @@
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:latest
+    container_name: mealie
+    restart: unless-stopped
+    ports:
+      - "9925:9000"
+    environment:
+      ALLOW_SIGNUP: "false"
+      DB_ENGINE: sqlite
+      TZ: Europe/Budapest
+    volumes:
+      # Mealie stores its SQLite database (mealie.db) and other persistent data here.
+      - ./mealie-data:/app/data
